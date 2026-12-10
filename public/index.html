@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A free, private AI chatbot powered by Ollama."
+    />
+    <title>Garuda Chatbot</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">SELF-HOSTED AI</p>
+          <h1>Garuda Chatbot</h1>
+          <p class="subtitle">Free, private conversations powered by Ollama.</p>
+        </div>
+        <div class="status" id="status">
+          <span class="status-dot"></span>
+          <span>Checking Ollama...</span>
+        </div>
+      </header>
+
+      <section class="chat" id="chat" aria-live="polite">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">G</div>
+          <h2>How can I help?</h2>
+          <p>Ask a question to start a private conversation.</p>
+        </div>
+      </section>
+
+      <form class="composer" id="chatForm">
+        <label for="model">Ollama model</label>
+        <div class="model-row">
+          <input
+            id="model"
+            name="model"
+            value="llama3.2:1b"
+            autocomplete="off"
+            aria-label="Ollama model"
+          />
+          <button class="clear-button" id="clearButton" type="button">Clear chat</button>
+        </div>
+        <div class="input-row">
+          <textarea
+            id="message"
+            name="message"
+            rows="1"
+            maxlength="10000"
+            placeholder="Message Garuda..."
+            aria-label="Message"
+            required
+          ></textarea>
+          <button class="send-button" id="sendButton" type="submit">
+            <span>Send</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </form>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
